@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+</head>
+<body style="font-family: Arial; max-width: 600px; margin: 50px auto;">
+    <h2>Миссия «{{ mission.NameMission }}» завершена!</h2>
+    <p>Игрок: <strong>{{ player.username }}</strong></p>
+
+    <h3>История раундов:</h3>
+    <ul>
+    {% for h in history %}
+        <li>Раунд {{ h.round }}: вы — {{ h.player }}, бот — {{ h.bot }} → <b>{{ h.result }}</b></li>
+    {% endfor %}
+    </ul>
+
+    <p>Начислено баллов (0–3): <strong>{{ points }}</strong></p>
+
+    {% if success %}
+        <p style="color: green;">Баллы успешно отправлены на портал.</p>
+    {% else %}
+        <p style="color: orange;">Не удалось отправить баллы на портал (демо-режим или ошибка API).</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('index') }}">Вернуться к списку миссий</a>
+</body>
+</html>

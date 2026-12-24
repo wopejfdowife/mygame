@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ mission.NameMission }}</title>
+</head>
+<body style="font-family: Arial; max-width: 600px; margin: 50px auto;">
+    <h2>{{ mission.NameMission }}</h2>
+    <p>{{ mission.DescriptionMission }}</p>
+    <hr>
+
+    <p><strong>Раунд {{ game.round }} из 3</strong></p>
+    <p>Счёт: побед — {{ game.wins }}, ничьих — {{ game.draws }}, поражений — {{ game.losses }}</p>
+
+    {% if game.history %}
+        <h4>История раундов:</h4>
+        <ul>
+        {% for h in game.history %}
+            <li>Раунд {{ h.round }}: вы — {{ h.player }}, бот — {{ h.bot }} → <b>{{ h.result }}</b></li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    <hr>
+    <form method="post">
+        <button type="submit" name="move" value="rock" style="padding: 12px 20px; font-size: 16px;">🪨 Камень</button>
+        <button type="submit" name="move" value="scissors" style="padding: 12px 20px; font-size: 16px;">✂️ Ножницы</button>
+        <button type="submit" name="move" value="paper" style="padding: 12px 20px; font-size: 16px;">📄 Бумага</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход через портал</title>
+</head>
+<body style="font-family: Arial; max-width: 500px; margin: 50px auto;">
+    <h2>Вход в игру</h2>
+    <p>Для доступа к миссиям войдите через портал или
+       <a href="#" target="_blank">зарегистрируйтесь на портале</a>.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color: red;">
+        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post">
+        <label>Введите sessionId с портала:</label><br><br>
+        <input type="text" name="session_id" placeholder="Ваш sessionId"
+               required style="width: 100%; padding: 8px;"><br><br>
+        <button type="submit" style="padding: 10px 20px;">Войти</button>
+    </form>
+</body>
+</html>
